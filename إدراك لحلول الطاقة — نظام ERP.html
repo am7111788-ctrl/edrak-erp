@@ -1,0 +1,957 @@
+<!DOCTYPE html>
+<!-- saved from url=(0047)file:///C:/Users/occ/Downloads/idrak_erp_2.html -->
+<html lang="ar" dir="rtl"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>إدراك لحلول الطاقة — نظام ERP</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#F7F6F2;--surface:#FFFFFF;--surface2:#F0EEE9;
+  --border:#E2DED6;--border2:#CCC9C0;
+  --text:#1A1916;--text2:#5C5A54;--text3:#9C9A92;
+  --blue:#1A5FA8;--blue-bg:#EAF2FC;--blue-border:#B5D0F0;
+  --green:#1A7A45;--green-bg:#E8F5EE;--green-border:#9FD9BB;
+  --amber:#9A5C00;--amber-bg:#FDF3E3;--amber-border:#F5CC7A;
+  --red:#A3312B;--red-bg:#FBEAEA;--red-border:#F0AAAA;
+  --purple:#4A3AAA;--purple-bg:#EEEDFB;--purple-border:#C5C0F0;
+  --radius:8px;--radius-lg:12px;
+  --font:'Segoe UI',Tahoma,sans-serif;
+}
+body{font-family:var(--font);background:var(--bg);color:var(--text);font-size:14px;line-height:1.5;min-height:100vh;display:flex}
+
+/* ===== SIDEBAR ===== */
+#sidebar{width:220px;min-height:100vh;background:var(--surface);border-left:1px solid var(--border);display:flex;flex-direction:column;position:fixed;right:0;top:0;z-index:100}
+.logo{padding:18px 16px;border-bottom:1px solid var(--border)}
+.logo-title{font-size:15px;font-weight:600;color:var(--text)}
+.logo-sub{font-size:11px;color:var(--text3);margin-top:2px}
+.nav-section{padding:8px 12px 4px;font-size:10px;font-weight:600;color:var(--text3);letter-spacing:.06em;text-transform:uppercase;margin-top:8px}
+.nav-item{display:flex;align-items:center;gap:10px;padding:8px 16px;cursor:pointer;color:var(--text2);font-size:13px;transition:all .15s;border-right:3px solid transparent}
+.nav-item:hover{background:var(--surface2);color:var(--text)}
+.nav-item.active{background:var(--blue-bg);color:var(--blue);border-right-color:var(--blue);font-weight:500}
+.nav-icon{width:16px;text-align:center;font-size:14px}
+.nav-badge{margin-right:auto;background:var(--red-bg);color:var(--red);font-size:10px;padding:1px 6px;border-radius:10px;font-weight:600}
+
+/* ===== MAIN ===== */
+#main{margin-right:220px;flex:1;display:flex;flex-direction:column;min-height:100vh}
+#topbar{background:var(--surface);border-bottom:1px solid var(--border);padding:12px 24px;display:flex;align-items:center;gap:12px}
+#topbar h1{font-size:16px;font-weight:600;color:var(--text);flex:1}
+.topbar-tag{font-size:11px;padding:3px 10px;border-radius:20px;background:var(--blue-bg);color:var(--blue);border:1px solid var(--blue-border)}
+.btn{padding:7px 16px;border-radius:var(--radius);border:1px solid var(--border);background:var(--surface);color:var(--text2);font-size:12px;cursor:pointer;font-family:var(--font);transition:all .15s}
+.btn:hover{border-color:var(--border2);background:var(--surface2)}
+.btn-primary{background:var(--blue);color:#fff;border-color:var(--blue)}
+.btn-primary:hover{background:#154D8C}
+.btn-success{background:var(--green);color:#fff;border-color:var(--green)}
+
+#content{padding:24px;flex:1}
+.page{display:none}.page.active{display:block}
+
+/* ===== CARDS ===== */
+.kpi-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:24px}
+.kpi{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-lg);padding:16px}
+.kpi-label{font-size:11px;color:var(--text3);margin-bottom:6px}
+.kpi-value{font-size:22px;font-weight:600;color:var(--text)}
+.kpi-sub{font-size:11px;margin-top:4px}
+.kpi-sub.up{color:var(--green)}.kpi-sub.down{color:var(--red)}.kpi-sub.neutral{color:var(--text3)}
+
+.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-lg);margin-bottom:16px}
+.card-header{padding:14px 18px;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:10px}
+.card-title{font-size:14px;font-weight:600;flex:1}
+.card-body{padding:18px}
+.card-footer{padding:12px 18px;border-top:1px solid var(--border);display:flex;gap:8px}
+
+/* ===== TABLES ===== */
+.tbl{width:100%;border-collapse:collapse;font-size:13px}
+.tbl th{padding:9px 12px;text-align:right;font-weight:500;color:var(--text3);font-size:11px;border-bottom:1px solid var(--border);background:var(--surface2)}
+.tbl td{padding:9px 12px;border-bottom:1px solid var(--border);vertical-align:middle}
+.tbl tr:last-child td{border-bottom:none}
+.tbl tr:hover td{background:var(--surface2)}
+.tbl tfoot td{font-weight:600;background:var(--surface2);border-top:2px solid var(--border2)}
+
+/* ===== BADGES ===== */
+.badge{display:inline-block;padding:2px 8px;border-radius:20px;font-size:11px;font-weight:500}
+.badge-blue{background:var(--blue-bg);color:var(--blue);border:1px solid var(--blue-border)}
+.badge-green{background:var(--green-bg);color:var(--green);border:1px solid var(--green-border)}
+.badge-amber{background:var(--amber-bg);color:var(--amber);border:1px solid var(--amber-border)}
+.badge-red{background:var(--red-bg);color:var(--red);border:1px solid var(--red-border)}
+.badge-purple{background:var(--purple-bg);color:var(--purple);border:1px solid var(--purple-border)}
+.badge-gray{background:var(--surface2);color:var(--text2);border:1px solid var(--border)}
+
+/* ===== PROGRESS ===== */
+.prog-bar{height:6px;background:var(--surface2);border-radius:3px;overflow:hidden;margin-top:4px}
+.prog-fill{height:100%;border-radius:3px;background:var(--blue)}
+.prog-fill.green{background:var(--green)}
+.prog-fill.amber{background:#D48A00}
+.prog-fill.red{background:var(--red)}
+
+/* ===== FORMS ===== */
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.form-grid-3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px}
+.field{display:flex;flex-direction:column;gap:4px}
+.field label{font-size:12px;color:var(--text2);font-weight:500}
+.field input,.field select,.field textarea{
+  padding:8px 12px;border:1px solid var(--border);border-radius:var(--radius);
+  font-family:var(--font);font-size:13px;background:var(--surface);color:var(--text);
+  transition:border-color .15s;width:100%
+}
+.field input:focus,.field select:focus,.field textarea:focus{outline:none;border-color:var(--blue)}
+.field-full{grid-column:1/-1}
+
+/* ===== ALERT ===== */
+.alert{display:flex;gap:10px;align-items:flex-start;padding:10px 14px;border-radius:var(--radius);font-size:12px;margin-bottom:10px}
+.alert-red{background:var(--red-bg);border:1px solid var(--red-border);color:var(--red)}
+.alert-amber{background:var(--amber-bg);border:1px solid var(--amber-border);color:var(--amber)}
+.alert-green{background:var(--green-bg);border:1px solid var(--green-border);color:var(--green)}
+.alert-blue{background:var(--blue-bg);border:1px solid var(--blue-border);color:var(--blue)}
+
+/* ===== TABS ===== */
+.tabs{display:flex;gap:2px;border-bottom:1px solid var(--border);margin-bottom:18px}
+.tab{padding:9px 16px;font-size:13px;cursor:pointer;color:var(--text2);border-bottom:2px solid transparent;margin-bottom:-1px;transition:all .15s}
+.tab.active{color:var(--blue);border-bottom-color:var(--blue);font-weight:500}
+.tab:hover{color:var(--text)}
+
+/* ===== STEPPER ===== */
+.stepper{display:flex;align-items:center;gap:0;margin-bottom:24px}
+.step{display:flex;align-items:center;gap:8px;font-size:12px}
+.step-circle{width:28px;height:28px;border-radius:50%;border:2px solid var(--border);background:var(--surface);display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:600;color:var(--text3);flex-shrink:0}
+.step.done .step-circle{background:var(--green);border-color:var(--green);color:#fff}
+.step.active .step-circle{background:var(--blue);border-color:var(--blue);color:#fff}
+.step-line{flex:1;height:2px;background:var(--border);min-width:24px}
+.step-line.done{background:var(--green)}
+
+/* ===== CHART-LIKE BAR ===== */
+.bar-chart{display:flex;flex-direction:column;gap:10px}
+.bar-row{display:flex;align-items:center;gap:12px}
+.bar-label{font-size:12px;color:var(--text2);min-width:140px;text-align:right}
+.bar-track{flex:1;height:8px;background:var(--surface2);border-radius:4px;overflow:hidden}
+.bar-fill{height:100%;border-radius:4px;transition:width .5s}
+.bar-val{font-size:11px;color:var(--text3);min-width:60px}
+
+/* ===== MINI STAT ===== */
+.stat-row{display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid var(--border)}
+.stat-row:last-child{border-bottom:none}
+.stat-name{font-size:13px;color:var(--text2)}
+.stat-val{font-size:13px;font-weight:500;color:var(--text)}
+
+.divider{border:none;border-top:1px solid var(--border);margin:16px 0}
+.section-title{font-size:11px;font-weight:600;color:var(--text3);text-transform:uppercase;letter-spacing:.05em;margin-bottom:12px}
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.three-col{display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px}
+.flex-row{display:flex;gap:12px;align-items:center}
+.amount{font-family:'Courier New',monospace;font-size:13px}
+.amount.positive{color:var(--green)}
+.amount.negative{color:var(--red)}
+</style>
+</head>
+<body>
+
+<!-- SIDEBAR -->
+<nav id="sidebar">
+  <div class="logo">
+    <div class="logo-title">إدراك لحلول الطاقة</div>
+    <div class="logo-sub">نظام ERP المتكامل • ج.م</div>
+  </div>
+
+  <div class="nav-section">لوحة التحكم</div>
+  <div class="nav-item active" onclick="goto(&#39;dashboard&#39;)"><span class="nav-icon">⊞</span>الرئيسية</div>
+
+  <div class="nav-section">المشاريع والعمليات</div>
+  <div class="nav-item" onclick="goto(&#39;projects&#39;)"><span class="nav-icon">⬡</span>المشاريع</div>
+  <div class="nav-item" onclick="goto(&#39;claims&#39;)"><span class="nav-icon">◫</span>المستخلصات<span class="nav-badge">3</span></div>
+  <div class="nav-item" onclick="goto(&#39;costs&#39;)"><span class="nav-icon">◈</span>تكاليف البنود</div>
+
+  <div class="nav-section">الدورة المالية</div>
+  <div class="nav-item" onclick="goto(&#39;journal&#39;)"><span class="nav-icon">⊟</span>القيود اليومية</div>
+  <div class="nav-item" onclick="goto(&#39;ledger&#39;)"><span class="nav-icon">≡</span>دفتر الأستاذ</div>
+  <div class="nav-item" onclick="goto(&#39;treasury&#39;)"><span class="nav-icon">◉</span>الخزينة والبنوك</div>
+
+  <div class="nav-section">المشتريات والعملاء</div>
+  <div class="nav-item" onclick="goto(&#39;procurement&#39;)"><span class="nav-icon">⊕</span>المشتريات<span class="nav-badge">2</span></div>
+  <div class="nav-item" onclick="goto(&#39;clients&#39;)"><span class="nav-icon">◎</span>العملاء</div>
+  <div class="nav-item" onclick="goto(&#39;suppliers&#39;)"><span class="nav-icon">◑</span>الموردون</div>
+
+  <div class="nav-section">التقارير المالية</div>
+  <div class="nav-item" onclick="goto(&#39;income&#39;)"><span class="nav-icon">▦</span>قائمة الدخل</div>
+  <div class="nav-item" onclick="goto(&#39;balance&#39;)"><span class="nav-icon">⊠</span>الميزانية</div>
+  <div class="nav-item" onclick="goto(&#39;coa&#39;)"><span class="nav-icon">⊞</span>دليل الحسابات</div>
+
+  <div class="nav-section">الموارد البشرية</div>
+  <div class="nav-item" onclick="goto(&#39;hr&#39;)"><span class="nav-icon">◑</span>الموظفون والرواتب</div>
+</nav>
+
+<!-- MAIN -->
+<div id="main">
+  <div id="topbar">
+    <h1 id="page-title">لوحة التحكم الرئيسية</h1>
+    <span class="topbar-tag">السنة المالية 2025</span>
+    <button class="btn" onclick="goto(&#39;journal&#39;)">+ قيد جديد</button>
+    <button class="btn btn-primary" onclick="goto(&#39;claims&#39;)">+ مستخلص جديد</button>
+  </div>
+
+  <div id="content">
+
+    <!-- ===== DASHBOARD ===== -->
+    <div class="page active" id="page-dashboard">
+      <div class="kpi-grid">
+        <div class="kpi">
+          <div class="kpi-label">إجمالي الإيرادات 2025</div>
+          <div class="kpi-value">62,053,987</div>
+          <div class="kpi-sub neutral">جنيه مصري — 18 مشروع</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-label">إجمالي التكاليف</div>
+          <div class="kpi-value">54,499,105</div>
+          <div class="kpi-sub neutral">المشتريات + الأجور + مقاولون</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-label">صافي ربح المشاريع</div>
+          <div class="kpi-value" style="color:var(--green)">7,554,882</div>
+          <div class="kpi-sub up">↑ هامش 12.2%</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-label">صافي ربح بعد المصروفات</div>
+          <div class="kpi-value" style="color:var(--green)">5,792,550</div>
+          <div class="kpi-sub up">بعد خصم 1,762,332 مصروفات</div>
+        </div>
+      </div>
+
+      <div class="two-col">
+        <div>
+          <div class="card">
+            <div class="card-header"><div class="card-title">ربحية المشاريع الجارية</div></div>
+            <div class="card-body" style="padding:0">
+              <table class="tbl">
+                <thead><tr><th>العميل</th><th>الإيراد</th><th>التكلفة</th><th>الهامش</th><th>الحالة</th></tr></thead>
+                <tbody>
+                  <tr><td>شنايدر إلكتريك</td><td class="amount">20,289,228</td><td class="amount">18,729,356</td><td class="amount positive">7.7%</td><td><span class="badge badge-green">نشط</span></td></tr>
+                  <tr><td>كاما</td><td class="amount">9,256,004</td><td class="amount">8,334,648</td><td class="amount positive">9.9%</td><td><span class="badge badge-green">نشط</span></td></tr>
+                  <tr><td>إيجي لكس / السويدي</td><td class="amount">6,638,002</td><td class="amount">6,071,177</td><td class="amount positive">8.5%</td><td><span class="badge badge-green">نشط</span></td></tr>
+                  <tr><td>ايماس</td><td class="amount">6,431,250</td><td class="amount">5,904,468</td><td class="amount positive">8.2%</td><td><span class="badge badge-green">نشط</span></td></tr>
+                  <tr><td>السويدي الحديد</td><td class="amount">5,515,293</td><td class="amount">4,420,106</td><td class="amount positive">19.9%</td><td><span class="badge badge-green">نشط</span></td></tr>
+                  <tr><td>أوراسكوم للإنشاءات</td><td class="amount">5,233,749</td><td class="amount">4,288,030</td><td class="amount positive">18.1%</td><td><span class="badge badge-green">نشط</span></td></tr>
+                  <tr><td>القناة فالفات</td><td class="amount">645,989</td><td class="amount">807,936</td><td class="amount negative">−25.1%</td><td><span class="badge badge-red">خسارة</span></td></tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="card-footer"><button class="btn" onclick="goto(&#39;income&#39;)">عرض قائمة الدخل الكاملة</button></div>
+          </div>
+
+          <div class="card">
+            <div class="card-header"><div class="card-title">مشاريع تحت التنفيذ (WIP)</div></div>
+            <div class="card-body">
+              <div class="alert alert-amber">⚠ تكاليف لم يُعترف بها كإيراد بعد — وفق مبدأ المقابلة</div>
+              <table class="tbl">
+                <thead><tr><th>المشروع</th><th>المصروفات</th><th>المشتريات</th><th>الإجمالي</th></tr></thead>
+                <tbody>
+                  <tr><td>القناة فالفات</td><td class="amount">807,936</td><td class="amount">—</td><td class="amount">807,936</td></tr>
+                  <tr><td>السويدي للكيماويات</td><td class="amount">262,627</td><td class="amount">14,035</td><td class="amount">276,662</td></tr>
+                </tbody>
+                <tfoot><tr><td>الإجمالي</td><td class="amount">1,070,563</td><td class="amount">14,035</td><td class="amount">1,084,598</td></tr></tfoot>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <div class="card">
+            <div class="card-header"><div class="card-title">المصروفات العمومية 2025</div></div>
+            <div class="card-body">
+              <div class="bar-chart">
+                <div class="bar-row"><span class="bar-label">أجور ومرتبات</span><div class="bar-track"><div class="bar-fill" style="width:58%;background:var(--blue)"></div></div><span class="bar-val">1,029,986</span></div>
+                <div class="bar-row"><span class="bar-label">مصاريف تمويلية</span><div class="bar-track"><div class="bar-fill" style="width:19%;background:var(--purple)"></div></div><span class="bar-val">328,726</span></div>
+                <div class="bar-row"><span class="bar-label">الإيجار</span><div class="bar-track"><div class="bar-fill" style="width:7%;background:var(--amber)"></div></div><span class="bar-val">124,000</span></div>
+                <div class="bar-row"><span class="bar-label">بريد وتليفون</span><div class="bar-track"><div class="bar-fill" style="width:3%;background:var(--amber)"></div></div><span class="bar-val">52,970</span></div>
+                <div class="bar-row"><span class="bar-label">مصروفات بنكية</span><div class="bar-track"><div class="bar-fill" style="width:3.5%;background:var(--amber)"></div></div><span class="bar-val">61,325</span></div>
+                <div class="bar-row"><span class="bar-label">أدوات كتابية</span><div class="bar-track"><div class="bar-fill" style="width:2%;background:var(--text3)"></div></div><span class="bar-val">34,491</span></div>
+                <div class="bar-row"><span class="bar-label">بوفيه</span><div class="bar-track"><div class="bar-fill" style="width:1.2%;background:var(--text3)"></div></div><span class="bar-val">20,407</span></div>
+                <div class="bar-row"><span class="bar-label">رسوم ودمغات</span><div class="bar-track"><div class="bar-fill" style="width:1.5%;background:var(--text3)"></div></div><span class="bar-val">27,378</span></div>
+                <div class="bar-row"><span class="bar-label">أخرى</span><div class="bar-track"><div class="bar-fill" style="width:3%;background:var(--text3)"></div></div><span class="bar-val">82,049</span></div>
+              </div>
+              <hr class="divider">
+              <div class="stat-row"><span class="stat-name">الإجمالي</span><span class="stat-val amount">1,762,332 ج.م</span></div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header"><div class="card-title">الخزينة والبنوك</div><button class="btn" onclick="goto(&#39;treasury&#39;)" style="font-size:11px;padding:4px 10px">عرض الكل</button></div>
+            <div class="card-body">
+              <div class="stat-row"><span class="stat-name">البنك التجاري الدولي (جنيه)</span><span class="stat-val amount positive">متاح</span></div>
+              <div class="stat-row"><span class="stat-name">البنك التجاري الدولي (دولار)</span><span class="stat-val amount positive">متاح</span></div>
+              <div class="stat-row"><span class="stat-name">بنك مصر</span><span class="stat-val amount positive">متاح</span></div>
+              <div class="stat-row"><span class="stat-name">بنك التعمير والإسكان</span><span class="stat-val amount positive">متاح</span></div>
+              <div class="stat-row"><span class="stat-name">الخزينة النقدية</span><span class="stat-val amount positive">متاح</span></div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header"><div class="card-title">التنبيهات والإجراءات</div></div>
+            <div class="card-body" style="display:flex;flex-direction:column;gap:8px">
+              <div class="alert alert-red">■ مشروع القناة فالفات — خسارة 161,947 ج.م — يحتاج مراجعة عاجلة</div>
+              <div class="alert alert-amber">▲ مستخلصات معلقة تحتاج اعتماد (3 مستخلصات)</div>
+              <div class="alert alert-amber">▲ طلبات شراء بانتظار الموافقة (2 طلب)</div>
+              <div class="alert alert-blue">● إيرادات أخرى متنوعة: 6,611,917 ج.م — تحتاج تصنيف</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== PROJECTS ===== -->
+    <div class="page" id="page-projects">
+      <div class="kpi-grid">
+        <div class="kpi"><div class="kpi-label">مشاريع نشطة</div><div class="kpi-value">18</div><div class="kpi-sub neutral">السنة المالية 2025</div></div>
+        <div class="kpi"><div class="kpi-label">إجمالي قيمة العقود</div><div class="kpi-value">62,053,987</div><div class="kpi-sub neutral">ج.م</div></div>
+        <div class="kpi"><div class="kpi-label">المشاريع الرابحة</div><div class="kpi-value" style="color:var(--green)">17</div><div class="kpi-sub up">94% من الإجمالي</div></div>
+        <div class="kpi"><div class="kpi-label">مشاريع تحت المتابعة</div><div class="kpi-value" style="color:var(--red)">1</div><div class="kpi-sub down">القناة فالفات</div></div>
+      </div>
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">جميع المشاريع</div>
+          <button class="btn btn-primary" onclick="showNewProject()">+ مشروع جديد</button>
+        </div>
+        <div class="card-body" style="padding:0">
+          <table class="tbl">
+            <thead><tr><th>كود</th><th>اسم المشروع / العميل</th><th>الإيراد</th><th>التكلفة الفعلية</th><th>صافي الربح</th><th>نسبة الهامش</th><th>الحالة</th><th></th></tr></thead>
+            <tbody>
+              <tr><td><code>PRJ-001</code></td><td>شنايدر إلكتريك</td><td class="amount">20,289,228</td><td class="amount">18,729,356</td><td class="amount positive">1,559,872</td><td><span class="badge badge-blue">7.7%</span></td><td><span class="badge badge-green">نشط</span></td><td><button class="btn" style="font-size:11px;padding:3px 8px" onclick="goto(&#39;claims&#39;)">مستخلص</button></td></tr>
+              <tr><td><code>PRJ-002</code></td><td>كاما</td><td class="amount">9,256,004</td><td class="amount">8,334,648</td><td class="amount positive">921,356</td><td><span class="badge badge-blue">9.9%</span></td><td><span class="badge badge-green">نشط</span></td><td><button class="btn" style="font-size:11px;padding:3px 8px" onclick="goto(&#39;claims&#39;)">مستخلص</button></td></tr>
+              <tr><td><code>PRJ-003</code></td><td>إيجي لكس / السويدي</td><td class="amount">6,638,002</td><td class="amount">6,071,177</td><td class="amount positive">566,825</td><td><span class="badge badge-blue">8.5%</span></td><td><span class="badge badge-green">نشط</span></td><td><button class="btn" style="font-size:11px;padding:3px 8px" onclick="goto(&#39;claims&#39;)">مستخلص</button></td></tr>
+              <tr><td><code>PRJ-004</code></td><td>ايماس</td><td class="amount">6,431,250</td><td class="amount">5,904,468</td><td class="amount positive">526,782</td><td><span class="badge badge-blue">8.2%</span></td><td><span class="badge badge-green">نشط</span></td><td><button class="btn" style="font-size:11px;padding:3px 8px" onclick="goto(&#39;claims&#39;)">مستخلص</button></td></tr>
+              <tr><td><code>PRJ-005</code></td><td>السويدي الحديد (أرسيلور)</td><td class="amount">5,515,293</td><td class="amount">4,420,106</td><td class="amount positive">1,095,187</td><td><span class="badge badge-green">19.9%</span></td><td><span class="badge badge-green">نشط</span></td><td><button class="btn" style="font-size:11px;padding:3px 8px" onclick="goto(&#39;claims&#39;)">مستخلص</button></td></tr>
+              <tr><td><code>PRJ-006</code></td><td>أوراسكوم للإنشاءات</td><td class="amount">5,233,749</td><td class="amount">4,288,030</td><td class="amount positive">945,719</td><td><span class="badge badge-green">18.1%</span></td><td><span class="badge badge-green">نشط</span></td><td><button class="btn" style="font-size:11px;padding:3px 8px" onclick="goto(&#39;claims&#39;)">مستخلص</button></td></tr>
+              <tr><td><code>PRJ-007</code></td><td>اللمبات (السويدي)</td><td class="amount">2,602,289</td><td class="amount">2,414,778</td><td class="amount positive">187,511</td><td><span class="badge badge-blue">7.2%</span></td><td><span class="badge badge-green">نشط</span></td><td><button class="btn" style="font-size:11px;padding:3px 8px" onclick="goto(&#39;claims&#39;)">مستخلص</button></td></tr>
+              <tr><td><code>PRJ-008</code></td><td>القناة للسكر JCT</td><td class="amount">1,588,626</td><td class="amount">901,054</td><td class="amount positive">687,572</td><td><span class="badge badge-green">43.3%</span></td><td><span class="badge badge-green">نشط</span></td><td><button class="btn" style="font-size:11px;padding:3px 8px" onclick="goto(&#39;claims&#39;)">مستخلص</button></td></tr>
+              <tr><td><code>PRJ-009</code></td><td>إيكوبات</td><td class="amount">1,207,703</td><td class="amount">696,827</td><td class="amount positive">510,876</td><td><span class="badge badge-green">42.3%</span></td><td><span class="badge badge-green">نشط</span></td><td><button class="btn" style="font-size:11px;padding:3px 8px" onclick="goto(&#39;claims&#39;)">مستخلص</button></td></tr>
+              <tr><td><code>PRJ-010</code></td><td>السويدي للكيماويات</td><td class="amount">1,152,268</td><td class="amount">679,139</td><td class="amount positive">473,129</td><td><span class="badge badge-green">41.1%</span></td><td><span class="badge badge-amber">WIP</span></td><td><button class="btn" style="font-size:11px;padding:3px 8px" onclick="goto(&#39;claims&#39;)">مستخلص</button></td></tr>
+              <tr><td><code>PRJ-011</code></td><td>إلكترولكس</td><td class="amount">844,671</td><td class="amount">755,722</td><td class="amount positive">88,949</td><td><span class="badge badge-blue">10.5%</span></td><td><span class="badge badge-green">نشط</span></td><td><button class="btn" style="font-size:11px;padding:3px 8px" onclick="goto(&#39;claims&#39;)">مستخلص</button></td></tr>
+              <tr><td><code>PRJ-012</code></td><td>دسوكو</td><td class="amount">281,519</td><td class="amount">208,706</td><td class="amount positive">72,813</td><td><span class="badge badge-blue">25.9%</span></td><td><span class="badge badge-green">نشط</span></td><td><button class="btn" style="font-size:11px;padding:3px 8px" onclick="goto(&#39;claims&#39;)">مستخلص</button></td></tr>
+              <tr><td><code>PRJ-013</code></td><td>القناة فالفات</td><td class="amount">645,989</td><td class="amount">807,936</td><td class="amount negative">−161,947</td><td><span class="badge badge-red">−25.1%</span></td><td><span class="badge badge-red">خسارة</span></td><td><button class="btn" style="font-size:11px;padding:3px 8px" onclick="goto(&#39;costs&#39;)">مراجعة</button></td></tr>
+              <tr><td><code>PRJ-014</code></td><td>أرسيلور</td><td class="amount">228,526</td><td class="amount">217,346</td><td class="amount positive">11,180</td><td><span class="badge badge-blue">4.9%</span></td><td><span class="badge badge-green">نشط</span></td><td><button class="btn" style="font-size:11px;padding:3px 8px" onclick="goto(&#39;claims&#39;)">مستخلص</button></td></tr>
+              <tr><td><code>PRJ-015</code></td><td>بترومنت</td><td class="amount">116,200</td><td class="amount">56,925</td><td class="amount positive">59,275</td><td><span class="badge badge-green">51.0%</span></td><td><span class="badge badge-green">نشط</span></td><td><button class="btn" style="font-size:11px;padding:3px 8px" onclick="goto(&#39;claims&#39;)">مستخلص</button></td></tr>
+              <tr><td><code>PRJ-016</code></td><td>بتروجلف</td><td class="amount">22,670</td><td class="amount">12,886</td><td class="amount positive">9,784</td><td><span class="badge badge-green">43.2%</span></td><td><span class="badge badge-green">نشط</span></td><td><button class="btn" style="font-size:11px;padding:3px 8px" onclick="goto(&#39;claims&#39;)">مستخلص</button></td></tr>
+            </tbody>
+            <tfoot><tr><td colspan="2">الإجمالي</td><td class="amount">62,053,987</td><td class="amount">54,499,105</td><td class="amount positive">7,554,882</td><td colspan="3"></td></tr></tfoot>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== CLAIMS ===== -->
+    <div class="page" id="page-claims">
+      <div class="kpi-grid">
+        <div class="kpi"><div class="kpi-label">مستخلصات هذا الشهر</div><div class="kpi-value">3</div><div class="kpi-sub neutral">بانتظار الاعتماد</div></div>
+        <div class="kpi"><div class="kpi-label">قيمة المستخلصات المعلقة</div><div class="kpi-value">4,286,000</div><div class="kpi-sub neutral">ج.م</div></div>
+        <div class="kpi"><div class="kpi-label">مستخلصات معتمدة</div><div class="kpi-value" style="color:var(--green)">28</div><div class="kpi-sub up">2025 حتى الآن</div></div>
+        <div class="kpi"><div class="kpi-label">إجمالي محتجز (ضمان)</div><div class="kpi-value">3,102,699</div><div class="kpi-sub neutral">5% من كل مستخلص</div></div>
+      </div>
+
+      <div id="claim-form-section" style="display:none">
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">إنشاء مستخلص جديد</div>
+            <button class="btn" onclick="document.getElementById(&#39;claim-form-section&#39;).style.display=&#39;none&#39;">✕ إغلاق</button>
+          </div>
+          <div class="card-body">
+            <div class="stepper">
+              <div class="step active"><div class="step-circle">1</div><span>بيانات المشروع</span></div>
+              <div class="step-line"></div>
+              <div class="step"><div class="step-circle">2</div><span>البنود المنجزة</span></div>
+              <div class="step-line"></div>
+              <div class="step"><div class="step-circle">3</div><span>الخصومات والصافي</span></div>
+              <div class="step-line"></div>
+              <div class="step"><div class="step-circle">4</div><span>رفع للاعتماد</span></div>
+            </div>
+            <div class="form-grid">
+              <div class="field">
+                <label>المشروع / العميل</label>
+                <select id="claim-proj" onchange="calcClaim()">
+                  <option value="">-- اختر --</option>
+                  <option value="شنايدر">شنايدر إلكتريك</option>
+                  <option value="كاما">كاما</option>
+                  <option value="ايجي لكس">إيجي لكس / السويدي</option>
+                  <option value="ايماس">ايماس</option>
+                  <option value="اوراسكوم">أوراسكوم للإنشاءات</option>
+                </select>
+              </div>
+              <div class="field">
+                <label>رقم المستخلص</label>
+                <input type="number" value="8" id="claim-num">
+              </div>
+              <div class="field">
+                <label>إجمالي الأعمال المنجزة (ج.م)</label>
+                <input type="number" id="claim-gross" value="850000" oninput="calcClaim()">
+              </div>
+              <div class="field">
+                <label>نسبة خصم الضمان %</label>
+                <input type="number" id="claim-ret-pct" value="5" oninput="calcClaim()">
+              </div>
+              <div class="field">
+                <label>نسبة استرداد السلفة %</label>
+                <input type="number" id="claim-adv-pct" value="10" oninput="calcClaim()">
+              </div>
+              <div class="field">
+                <label>ضريبة خصم في المنبع %</label>
+                <input type="number" id="claim-tax-pct" value="2.5" oninput="calcClaim()">
+              </div>
+            </div>
+            <hr class="divider">
+            <div class="section-title">ملخص حساب المستخلص</div>
+            <div style="background:var(--surface2);border:1px solid var(--border);border-radius:var(--radius);padding:16px;max-width:400px">
+              <div class="stat-row"><span class="stat-name">الإجمالي الخام</span><span class="stat-val amount" id="r-gross">850,000</span></div>
+              <div class="stat-row" style="color:var(--amber)"><span class="stat-name">خصم ضمان الحسن</span><span id="r-ret" style="color:var(--amber)">− 42,500</span></div>
+              <div class="stat-row" style="color:var(--amber)"><span class="stat-name">استرداد الدفعة المقدمة</span><span id="r-adv" style="color:var(--amber)">− 85,000</span></div>
+              <div class="stat-row" style="color:var(--amber)"><span class="stat-name">ضريبة الخصم في المنبع</span><span id="r-tax" style="color:var(--amber)">− 21,250</span></div>
+              <div class="stat-row"><span class="stat-name" style="font-weight:600">صافي المستحق</span><span class="stat-val amount positive" id="r-net" style="font-size:16px;font-weight:600">701,250</span></div>
+            </div>
+          </div>
+          <div class="card-footer">
+            <button class="btn btn-primary" onclick="submitClaim()">رفع للاعتماد</button>
+            <button class="btn">حفظ كمسودة</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="card" id="claims-list">
+        <div class="card-header">
+          <div class="card-title">المستخلصات — 2025</div>
+          <button class="btn btn-primary" onclick="document.getElementById(&#39;claim-form-section&#39;).style.display=&#39;block&#39;;document.getElementById(&#39;claims-list&#39;).style.display=&#39;none&#39;">+ مستخلص جديد</button>
+        </div>
+        <div class="card-body" style="padding:0">
+          <table class="tbl">
+            <thead><tr><th>رقم</th><th>المشروع</th><th>الإجمالي</th><th>خصم ضمان</th><th>صافي</th><th>تاريخ الرفع</th><th>الحالة</th><th></th></tr></thead>
+            <tbody>
+              <tr><td>PC-2025-031</td><td>شنايدر إلكتريك</td><td class="amount">1,450,000</td><td class="amount">72,500</td><td class="amount positive">1,233,750</td><td>12/12/2025</td><td><span class="badge badge-amber">بانتظار اعتماد الاستشاري</span></td><td><button class="btn" style="font-size:11px;padding:3px 8px">عرض</button></td></tr>
+              <tr><td>PC-2025-030</td><td>كاما</td><td class="amount">920,000</td><td class="amount">46,000</td><td class="amount positive">782,000</td><td>10/12/2025</td><td><span class="badge badge-amber">بانتظار اعتماد إدارة</span></td><td><button class="btn" style="font-size:11px;padding:3px 8px">عرض</button></td></tr>
+              <tr><td>PC-2025-029</td><td>أوراسكوم</td><td class="amount">1,916,000</td><td class="amount">95,800</td><td class="amount positive">1,628,600</td><td>08/12/2025</td><td><span class="badge badge-amber">بانتظار التحصيل</span></td><td><button class="btn" style="font-size:11px;padding:3px 8px">عرض</button></td></tr>
+              <tr><td>PC-2025-028</td><td>إيجي لكس</td><td class="amount">750,000</td><td class="amount">37,500</td><td class="amount positive">637,500</td><td>01/12/2025</td><td><span class="badge badge-green">محصّل</span></td><td><button class="btn" style="font-size:11px;padding:3px 8px">عرض</button></td></tr>
+              <tr><td>PC-2025-027</td><td>ايماس</td><td class="amount">680,000</td><td class="amount">34,000</td><td class="amount positive">578,000</td><td>25/11/2025</td><td><span class="badge badge-green">محصّل</span></td><td><button class="btn" style="font-size:11px;padding:3px 8px">عرض</button></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== JOURNAL ===== -->
+    <div class="page" id="page-journal">
+      <div class="card">
+        <div class="card-header"><div class="card-title">إنشاء قيد يومي جديد</div></div>
+        <div class="card-body">
+          <div class="form-grid">
+            <div class="field">
+              <label>التاريخ</label>
+              <input type="date" value="2025-12-15">
+            </div>
+            <div class="field">
+              <label>المرجع / رقم القيد</label>
+              <input type="text" value="JV-2025-1284">
+            </div>
+            <div class="field field-full">
+              <label>البيان</label>
+              <input type="text" placeholder="مثال: استلام مستخلص رقم 7 — شنايدر إلكتريك">
+            </div>
+            <div class="field">
+              <label>كود المشروع</label>
+              <select>
+                <option>PRJ-001 — شنايدر إلكتريك</option>
+                <option>PRJ-002 — كاما</option>
+                <option>PRJ-003 — إيجي لكس</option>
+                <option>عام — مصروفات إدارية</option>
+              </select>
+            </div>
+            <div class="field">
+              <label>نوع القيد</label>
+              <select>
+                <option>يدوي</option>
+                <option>تلقائي — مستخلص</option>
+                <option>تلقائي — مشتريات</option>
+                <option>تلقائي — رواتب</option>
+              </select>
+            </div>
+          </div>
+          <hr class="divider">
+          <div class="section-title">بنود القيد</div>
+          <table class="tbl" id="jv-lines">
+            <thead><tr><th>#</th><th>كود الحساب</th><th>اسم الحساب</th><th>مدين (ج.م)</th><th>دائن (ج.م)</th><th></th></tr></thead>
+            <tbody>
+              <tr>
+                <td>1</td>
+                <td><input type="text" value="11330" style="width:80px;padding:4px 6px;border:1px solid var(--border);border-radius:4px;font-size:12px"></td>
+                <td><select style="width:200px;padding:4px 6px;border:1px solid var(--border);border-radius:4px;font-size:12px"><option>البنك التجاري الدولي (جنيه)</option><option>بنك مصر</option><option>الخزينة النقدية</option></select></td>
+                <td><input type="number" value="1233750" style="width:110px;padding:4px 6px;border:1px solid var(--border);border-radius:4px;font-size:12px"></td>
+                <td><input type="number" value="0" style="width:110px;padding:4px 6px;border:1px solid var(--border);border-radius:4px;font-size:12px"></td>
+                <td><button onclick="this.closest(&#39;tr&#39;).remove()" style="border:none;background:none;cursor:pointer;color:var(--red);font-size:14px">✕</button></td>
+              </tr>
+              <tr>
+                <td>2</td>
+                <td><input type="text" value="1135" style="width:80px;padding:4px 6px;border:1px solid var(--border);border-radius:4px;font-size:12px"></td>
+                <td><select style="width:200px;padding:4px 6px;border:1px solid var(--border);border-radius:4px;font-size:12px"><option>Schneider Electric</option><option>كاما</option><option>ايماس</option></select></td>
+                <td><input type="number" value="0" style="width:110px;padding:4px 6px;border:1px solid var(--border);border-radius:4px;font-size:12px"></td>
+                <td><input type="number" value="1233750" style="width:110px;padding:4px 6px;border:1px solid var(--border);border-radius:4px;font-size:12px"></td>
+                <td><button onclick="this.closest(&#39;tr&#39;).remove()" style="border:none;background:none;cursor:pointer;color:var(--red);font-size:14px">✕</button></td>
+              </tr>
+            </tbody>
+          </table>
+          <button class="btn" style="margin-top:10px" onclick="addJVLine()">+ إضافة بند</button>
+          <div id="jv-balance" style="margin-top:12px;padding:10px 14px;background:var(--green-bg);border:1px solid var(--green-border);border-radius:var(--radius);font-size:13px;color:var(--green)">✓ القيد متوازن — مجموع المدين = مجموع الدائن</div>
+        </div>
+        <div class="card-footer">
+          <button class="btn btn-primary">ترحيل القيد</button>
+          <button class="btn">حفظ كمسودة</button>
+          <button class="btn" onclick="goto(&#39;ledger&#39;)">عرض دفتر الأستاذ</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== TREASURY ===== -->
+    <div class="page" id="page-treasury">
+      <div class="kpi-grid">
+        <div class="kpi"><div class="kpi-label">CIB — جنيه</div><div class="kpi-value">متاح</div><div class="kpi-sub neutral">الحساب الرئيسي</div></div>
+        <div class="kpi"><div class="kpi-label">CIB — دولار</div><div class="kpi-value">متاح</div><div class="kpi-sub neutral">للمعاملات الدولية</div></div>
+        <div class="kpi"><div class="kpi-label">بنك مصر</div><div class="kpi-value">متاح</div><div class="kpi-sub neutral">الحساب التشغيلي</div></div>
+        <div class="kpi"><div class="kpi-label">بنك التعمير</div><div class="kpi-value">متاح</div><div class="kpi-sub neutral">المشاريع</div></div>
+      </div>
+      <div class="two-col">
+        <div class="card">
+          <div class="card-header"><div class="card-title">العهد المالية للموظفين</div></div>
+          <div class="card-body" style="padding:0">
+            <table class="tbl">
+              <thead><tr><th>الموظف</th><th>كود الحساب</th><th>المبلغ المعلق</th><th>الحالة</th></tr></thead>
+              <tbody>
+                <tr><td>أ/ صهيب</td><td>11338</td><td class="amount">—</td><td><span class="badge badge-green">مسوّاة</span></td></tr>
+                <tr><td>علي حبيب</td><td>11339</td><td class="amount">—</td><td><span class="badge badge-green">مسوّاة</span></td></tr>
+                <tr><td>إسلام السيد</td><td>11340</td><td class="amount">—</td><td><span class="badge badge-green">مسوّاة</span></td></tr>
+                <tr><td>أحمد مختار</td><td>11341</td><td class="amount">—</td><td><span class="badge badge-green">مسوّاة</span></td></tr>
+                <tr><td>أحمد محمود</td><td>11342</td><td class="amount">—</td><td><span class="badge badge-green">مسوّاة</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="card-footer"><button class="btn btn-primary">+ صرف عهدة جديدة</button></div>
+        </div>
+        <div class="card">
+          <div class="card-header"><div class="card-title">الضرائب والتأمينات المستحقة</div></div>
+          <div class="card-body" style="padding:0">
+            <table class="tbl">
+              <thead><tr><th>النوع</th><th>كود</th><th>الاستحقاق</th></tr></thead>
+              <tbody>
+                <tr><td>ضريبة القيمة المضافة (ض.ق.م)</td><td>2273</td><td><span class="badge badge-amber">شهري</span></td></tr>
+                <tr><td>ضريبة خصم وتحصيل (ض.خ.م)</td><td>2274</td><td><span class="badge badge-amber">شهري</span></td></tr>
+                <tr><td>ضريبة كسب العمل (ض.ك.ع)</td><td>2275</td><td><span class="badge badge-amber">شهري</span></td></tr>
+                <tr><td>ضريبة الدخل</td><td>2276</td><td><span class="badge badge-blue">سنوي</span></td></tr>
+                <tr><td>ضريبة أرباح خاصة (ض.ا.خ)</td><td>22710</td><td><span class="badge badge-blue">سنوي</span></td></tr>
+                <tr><td>ضريبة جدول</td><td>22711</td><td><span class="badge badge-amber">شهري</span></td></tr>
+                <tr><td>تأمينات اجتماعية</td><td>2279</td><td><span class="badge badge-amber">شهري</span></td></tr>
+                <tr><td>تأمينات قوى عاملة</td><td>2277</td><td><span class="badge badge-amber">شهري</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== INCOME STATEMENT ===== -->
+    <div class="page" id="page-income">
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">قائمة الدخل — إدراك لحلول الطاقة</div>
+          <span class="topbar-tag">1 يناير – 31 ديسمبر 2025</span>
+          <button class="btn">تصدير PDF</button>
+        </div>
+        <div class="card-body">
+          <div class="section-title">إيرادات المشاريع</div>
+          <table class="tbl">
+            <thead><tr><th>المشروع / العميل</th><th>المصروفات</th><th>فواتير مرحّلة</th><th>إجمالي التكاليف</th><th>إجمالي الإيراد</th><th>صافي الربح</th><th>%</th></tr></thead>
+            <tbody>
+              <tr><td>كاما</td><td class="amount">8,334,648</td><td class="amount">—</td><td class="amount">8,334,648</td><td class="amount">9,256,004</td><td class="amount positive">921,356</td><td>9.9%</td></tr>
+              <tr><td>اللمبات</td><td class="amount">2,100,865</td><td class="amount">313,913</td><td class="amount">2,414,778</td><td class="amount">2,602,289</td><td class="amount positive">187,511</td><td>7.2%</td></tr>
+              <tr><td>شنايدر إلكتريك</td><td class="amount">18,653,335</td><td class="amount">76,021</td><td class="amount">18,729,356</td><td class="amount">20,289,228</td><td class="amount positive">1,559,872</td><td>7.7%</td></tr>
+              <tr><td>إيجي لكس</td><td class="amount">5,343,095</td><td class="amount">728,082</td><td class="amount">6,071,177</td><td class="amount">6,638,002</td><td class="amount positive">566,825</td><td>8.5%</td></tr>
+              <tr><td>السويدي الحديد</td><td class="amount">4,420,106</td><td class="amount">—</td><td class="amount">4,420,106</td><td class="amount">5,515,293</td><td class="amount positive">1,095,187</td><td>19.9%</td></tr>
+              <tr><td>أوراسكوم للإنشاءات</td><td class="amount">4,288,030</td><td class="amount">—</td><td class="amount">4,288,030</td><td class="amount">5,233,749</td><td class="amount positive">945,719</td><td>18.1%</td></tr>
+              <tr><td>ايماس</td><td class="amount">5,337,928</td><td class="amount">566,540</td><td class="amount">5,904,468</td><td class="amount">6,431,250</td><td class="amount positive">526,782</td><td>8.2%</td></tr>
+              <tr><td>إيكوبات</td><td class="amount">696,827</td><td class="amount">—</td><td class="amount">696,827</td><td class="amount">1,207,703</td><td class="amount positive">510,876</td><td>42.3%</td></tr>
+              <tr><td>السويدي للكيماويات</td><td class="amount">679,139</td><td class="amount">—</td><td class="amount">679,139</td><td class="amount">1,152,268</td><td class="amount positive">473,129</td><td>41.1%</td></tr>
+              <tr><td>دسوكو</td><td class="amount">208,706</td><td class="amount">—</td><td class="amount">208,706</td><td class="amount">281,519</td><td class="amount positive">72,813</td><td>25.9%</td></tr>
+              <tr><td>أرسيلور</td><td class="amount">217,346</td><td class="amount">97,725</td><td class="amount">217,346</td><td class="amount">228,526</td><td class="amount positive">11,180</td><td>4.9%</td></tr>
+              <tr><td>بتروجلف</td><td class="amount">12,886</td><td class="amount">—</td><td class="amount">12,886</td><td class="amount">22,670</td><td class="amount positive">9,784</td><td>43.2%</td></tr>
+              <tr><td>بترومنت</td><td class="amount">42,575</td><td class="amount">—</td><td class="amount">56,925</td><td class="amount">116,200</td><td class="amount positive">59,275</td><td>51.0%</td></tr>
+              <tr style="background:var(--red-bg)"><td>القناة فالفات</td><td class="amount">807,936</td><td class="amount">—</td><td class="amount">807,936</td><td class="amount">645,989</td><td class="amount negative">−161,947</td><td style="color:var(--red)">−25.1%</td></tr>
+              <tr><td>القناة للسكر JCT</td><td class="amount">901,054</td><td class="amount">—</td><td class="amount">901,054</td><td class="amount">1,588,626</td><td class="amount positive">687,572</td><td>43.3%</td></tr>
+              <tr><td>إلكترولكس</td><td class="amount">755,722</td><td class="amount">288,260</td><td class="amount">755,722</td><td class="amount">844,671</td><td class="amount positive">88,949</td><td>10.5%</td></tr>
+            </tbody>
+            <tfoot>
+              <tr><td>إجمالي إيرادات المشاريع</td><td class="amount">53,039,698</td><td class="amount">1,994,520</td><td class="amount">54,499,105</td><td class="amount">62,053,987</td><td class="amount positive">7,554,882</td><td>12.2%</td></tr>
+            </tfoot>
+          </table>
+
+          <hr class="divider">
+          <div class="section-title">المصروفات العمومية والإدارية</div>
+          <table class="tbl">
+            <thead><tr><th>البند</th><th>القيمة (ج.م)</th></tr></thead>
+            <tbody>
+              <tr><td>أجور ومرتبات</td><td class="amount">1,029,986</td></tr>
+              <tr><td>مصاريف تمويلية</td><td class="amount">328,726</td></tr>
+              <tr><td>مصروف الإيجار</td><td class="amount">124,000</td></tr>
+              <tr><td>مصروفات بنكية</td><td class="amount">61,325</td></tr>
+              <tr><td>بريد وتليفون</td><td class="amount">52,970</td></tr>
+              <tr><td>أدوات كتابية</td><td class="amount">34,491</td></tr>
+              <tr><td>رسوم ودمغات</td><td class="amount">27,378</td></tr>
+              <tr><td>بوفيه</td><td class="amount">20,407</td></tr>
+              <tr><td>انتقالات</td><td class="amount">14,709</td></tr>
+              <tr><td>ضيافة</td><td class="amount">14,747</td></tr>
+              <tr><td>نفقات دعاية وإعلان</td><td class="amount">13,325</td></tr>
+              <tr><td>مصاريف إدارية</td><td class="amount">7,077</td></tr>
+              <tr><td>صيانة مقر</td><td class="amount">1,400</td></tr>
+              <tr><td>مصاريف نظافة</td><td class="amount">770</td></tr>
+              <tr><td>تأمينات اجتماعية</td><td class="amount">29,362</td></tr>
+              <tr><td>كهرباء</td><td class="amount">1,658</td></tr>
+            </tbody>
+            <tfoot><tr><td>إجمالي المصروفات العمومية</td><td class="amount">1,762,332</td></tr></tfoot>
+          </table>
+
+          <hr class="divider">
+          <div style="background:var(--surface2);border:1px solid var(--border);border-radius:var(--radius);padding:16px;max-width:450px">
+            <div class="stat-row"><span class="stat-name">صافي ربح المشاريع</span><span class="stat-val amount positive" style="font-size:16px">7,554,882</span></div>
+            <div class="stat-row"><span class="stat-name">إجمالي المصروفات العمومية</span><span class="stat-val amount negative">− 1,762,332</span></div>
+            <div class="stat-row"><span class="stat-name">صافي ربح بعد المصروفات</span><span class="stat-val amount positive" style="font-size:16px;font-weight:600">5,792,550</span></div>
+            <div class="stat-row"><span class="stat-name">إيرادات أخرى متنوعة</span><span class="stat-val amount positive">6,611,917</span></div>
+            <div class="stat-row" style="border-top:2px solid var(--border);padding-top:10px;margin-top:4px"><span class="stat-name" style="font-weight:600;font-size:14px">صافي الربح النهائي</span><span class="stat-val amount positive" style="font-size:18px;font-weight:600">12,404,467</span></div>
+          </div>
+
+          <hr class="divider">
+          <div class="alert alert-amber">⚠ مشاريع تحت التنفيذ (WIP) لم يُعترف بإيرادها بعد: 1,084,598 ج.م — وفق مبدأ المقابلة</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== COA ===== -->
+    <div class="page" id="page-coa">
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">دليل الحسابات</div>
+          <div style="display:flex;gap:6px">
+            <select id="coa-filter" onchange="filterCOA()" style="padding:6px 10px;border:1px solid var(--border);border-radius:var(--radius);font-size:12px;background:var(--surface)">
+              <option value="">الكل</option>
+              <option value="الاصول">الأصول</option>
+              <option value="الخصوم">الخصوم</option>
+              <option value="ايرادات">الإيرادات</option>
+              <option value="مصروفات">المصروفات</option>
+            </select>
+            <button class="btn btn-primary">+ حساب جديد</button>
+          </div>
+        </div>
+        <div class="card-body" style="padding:0">
+          <table class="tbl">
+            <thead><tr><th>الكود</th><th>اسم الحساب</th><th>المجموعة الفرعية</th><th>المجموعة الرئيسية</th><th>القائمة</th></tr></thead>
+            <tbody id="coa-tbody">
+              <tr><td>1111</td><td>أجهزة كمبيوتر ولاب توب</td><td>الأصول الثابتة</td><td>الأصول</td><td><span class="badge badge-blue">ميزانية</span></td></tr>
+              <tr><td>1112</td><td>أثاث وتجهيزات</td><td>الأصول الثابتة</td><td>الأصول</td><td><span class="badge badge-blue">ميزانية</span></td></tr>
+              <tr><td>1113</td><td>آلات ومعدات</td><td>الأصول الثابتة</td><td>الأصول</td><td><span class="badge badge-blue">ميزانية</span></td></tr>
+              <tr><td>1114</td><td>سيارات</td><td>الأصول الثابتة</td><td>الأصول</td><td><span class="badge badge-blue">ميزانية</span></td></tr>
+              <tr><td>1117</td><td>مشروعات تحت التنفيذ</td><td>الأصول الثابتة</td><td>الأصول</td><td><span class="badge badge-blue">ميزانية</span></td></tr>
+              <tr><td>1135</td><td>Schneider Electric — ذمم مدينة</td><td>الأصول المتداولة</td><td>الأصول</td><td><span class="badge badge-blue">ميزانية</span></td></tr>
+              <tr><td>1136</td><td>السويدي للصناعات — إيجي لكس</td><td>الأصول المتداولة</td><td>الأصول</td><td><span class="badge badge-blue">ميزانية</span></td></tr>
+              <tr><td>1137</td><td>PETROJET</td><td>الأصول المتداولة</td><td>الأصول</td><td><span class="badge badge-blue">ميزانية</span></td></tr>
+              <tr><td>1138</td><td>ايماس — المصرية للصناعة</td><td>الأصول المتداولة</td><td>الأصول</td><td><span class="badge badge-blue">ميزانية</span></td></tr>
+              <tr><td>11311</td><td>كاما — ذمم مدينة</td><td>الأصول المتداولة</td><td>الأصول</td><td><span class="badge badge-blue">ميزانية</span></td></tr>
+              <tr><td>11312</td><td>القناة للسكر JCT</td><td>الأصول المتداولة</td><td>الأصول</td><td><span class="badge badge-blue">ميزانية</span></td></tr>
+              <tr><td>11319</td><td>أوراسكوم للإنشاءات</td><td>الأصول المتداولة</td><td>الأصول</td><td><span class="badge badge-blue">ميزانية</span></td></tr>
+              <tr><td>11330</td><td>البنك التجاري الدولي (جنيه)</td><td>نقدية وبنوك</td><td>الأصول</td><td><span class="badge badge-blue">ميزانية</span></td></tr>
+              <tr><td>11331</td><td>البنك التجاري الدولي (دولار)</td><td>نقدية وبنوك</td><td>الأصول</td><td><span class="badge badge-blue">ميزانية</span></td></tr>
+              <tr><td>11333</td><td>الخزينة النقدية</td><td>نقدية وبنوك</td><td>الأصول</td><td><span class="badge badge-blue">ميزانية</span></td></tr>
+              <tr><td>11336</td><td>بنك مصر</td><td>نقدية وبنوك</td><td>الأصول</td><td><span class="badge badge-blue">ميزانية</span></td></tr>
+              <tr><td>11337</td><td>بنك التعمير والإسكان</td><td>نقدية وبنوك</td><td>الأصول</td><td><span class="badge badge-blue">ميزانية</span></td></tr>
+              <tr><td>11338–11342</td><td>عهد الموظفين (صهيب، علي، إسلام، أحمد م، أحمد مح)</td><td>العهد</td><td>الأصول</td><td><span class="badge badge-blue">ميزانية</span></td></tr>
+              <tr><td>2212</td><td>رأس المال</td><td>حقوق الملكية</td><td>الخصوم</td><td><span class="badge badge-green">ميزانية</span></td></tr>
+              <tr><td>22110</td><td>جاري م/ محمد طايل</td><td>حقوق الملكية</td><td>الخصوم</td><td><span class="badge badge-green">ميزانية</span></td></tr>
+              <tr><td>22111</td><td>جاري شريكة أسماء</td><td>حقوق الملكية</td><td>الخصوم</td><td><span class="badge badge-green">ميزانية</span></td></tr>
+              <tr><td>22112</td><td>جاري متمم</td><td>حقوق الملكية</td><td>الخصوم</td><td><span class="badge badge-green">ميزانية</span></td></tr>
+              <tr><td>2265–22635</td><td>الموردون (كيرماري، إيجي ترون، أسكو، السويدي...)</td><td>التزامات قصيرة</td><td>الخصوم</td><td><span class="badge badge-green">ميزانية</span></td></tr>
+              <tr><td>2273</td><td>ضريبة القيمة المضافة (ض.ق.م)</td><td>ضرائب مستحقة</td><td>الخصوم</td><td><span class="badge badge-green">ميزانية</span></td></tr>
+              <tr><td>2274</td><td>ضريبة خصم وتحصيل (ض.خ.م)</td><td>ضرائب مستحقة</td><td>الخصوم</td><td><span class="badge badge-green">ميزانية</span></td></tr>
+              <tr><td>2275</td><td>ضريبة كسب العمل (ض.ك.ع)</td><td>ضرائب مستحقة</td><td>الخصوم</td><td><span class="badge badge-green">ميزانية</span></td></tr>
+              <tr><td>3317–33120</td><td>مشتريات تحت التسوية (لكل مشروع)</td><td>تكلفة المبيعات</td><td>مصروفات</td><td><span class="badge badge-amber">دخل</span></td></tr>
+              <tr><td>33221</td><td>أجور ومرتبات ومكافآت</td><td>مصروفات متنوعة</td><td>مصروفات</td><td><span class="badge badge-amber">دخل</span></td></tr>
+              <tr><td>33224</td><td>مصروف الإيجار</td><td>مصروفات متنوعة</td><td>مصروفات</td><td><span class="badge badge-amber">دخل</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== HR ===== -->
+    <div class="page" id="page-hr">
+      <div class="kpi-grid">
+        <div class="kpi"><div class="kpi-label">إجمالي الرواتب 2025</div><div class="kpi-value">1,029,986</div><div class="kpi-sub neutral">ج.م</div></div>
+        <div class="kpi"><div class="kpi-label">التأمينات الاجتماعية</div><div class="kpi-value">29,363</div><div class="kpi-sub neutral">ج.م</div></div>
+        <div class="kpi"><div class="kpi-label">عهد موظفين نشطة</div><div class="kpi-value">5</div><div class="kpi-sub neutral">موظفين</div></div>
+        <div class="kpi"><div class="kpi-label">الشركاء</div><div class="kpi-value">3</div><div class="kpi-sub neutral">محمد طايل، أسماء، متمم</div></div>
+      </div>
+      <div class="card">
+        <div class="card-header"><div class="card-title">مسير الرواتب</div><button class="btn btn-primary">+ صرف رواتب الشهر</button></div>
+        <div class="card-body" style="padding:0">
+          <table class="tbl">
+            <thead><tr><th>الموظف</th><th>المسمى الوظيفي</th><th>الراتب الأساسي</th><th>البدلات</th><th>التأمينات</th><th>الضريبة</th><th>الصافي</th><th>التوزيع على المشاريع</th></tr></thead>
+            <tbody>
+              <tr><td>صهيب</td><td>مهندس موقع</td><td class="amount">8,500</td><td class="amount">1,200</td><td class="amount">950</td><td class="amount">480</td><td class="amount positive">8,270</td><td><span class="badge badge-blue">شنايدر 60% — كاما 40%</span></td></tr>
+              <tr><td>علي حبيب</td><td>مشرف مشاريع</td><td class="amount">7,200</td><td class="amount">800</td><td class="amount">800</td><td class="amount">380</td><td class="amount positive">6,820</td><td><span class="badge badge-blue">أوراسكوم 100%</span></td></tr>
+              <tr><td>إسلام السيد</td><td>محاسب</td><td class="amount">6,500</td><td class="amount">500</td><td class="amount">720</td><td class="amount">310</td><td class="amount positive">5,970</td><td><span class="badge badge-gray">إداري عام</span></td></tr>
+              <tr><td>أحمد مختار</td><td>مهندس كهرباء</td><td class="amount">9,000</td><td class="amount">1,500</td><td class="amount">1,050</td><td class="amount">520</td><td class="amount positive">8,930</td><td><span class="badge badge-blue">ايماس 50% — السويدي 50%</span></td></tr>
+              <tr><td>أحمد محمود</td><td>فني كهرباء</td><td class="amount">4,800</td><td class="amount">600</td><td class="amount">540</td><td class="amount">220</td><td class="amount positive">4,640</td><td><span class="badge badge-blue">كاما 100%</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== PROCUREMENT ===== -->
+    <div class="page" id="page-procurement">
+      <div class="card">
+        <div class="card-header"><div class="card-title">طلبات الشراء المعلقة</div><button class="btn btn-primary">+ طلب شراء جديد</button></div>
+        <div class="card-body" style="padding:0">
+          <table class="tbl">
+            <thead><tr><th>رقم الطلب</th><th>المشروع</th><th>الصنف</th><th>المورد المقترح</th><th>القيمة</th><th>الحالة</th><th></th></tr></thead>
+            <tbody>
+              <tr><td>PR-2025-089</td><td>شنايدر إلكتريك</td><td>كابلات كهربائية</td><td>كيرماري</td><td class="amount">87,500</td><td><span class="badge badge-amber">بانتظار اعتماد</span></td><td><button class="btn btn-success" style="font-size:11px;padding:3px 8px">اعتماد</button></td></tr>
+              <tr><td>PR-2025-088</td><td>ايماس</td><td>لوحات توزيع</td><td>إيجي ترون</td><td class="amount">124,000</td><td><span class="badge badge-amber">بانتظار اعتماد</span></td><td><button class="btn btn-success" style="font-size:11px;padding:3px 8px">اعتماد</button></td></tr>
+              <tr><td>PR-2025-087</td><td>كاما</td><td>أسلاك داخلية</td><td>أسكو</td><td class="amount">43,200</td><td><span class="badge badge-green">معتمد — بانتظار التوريد</span></td><td><button class="btn" style="font-size:11px;padding:3px 8px">عرض</button></td></tr>
+              <tr><td>PR-2025-086</td><td>أوراسكوم</td><td>محولات كهربائية</td><td>ندكو الهندسية</td><td class="amount">215,000</td><td><span class="badge badge-green">مستلم — فاتورة معلقة</span></td><td><button class="btn" style="font-size:11px;padding:3px 8px">عرض</button></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== CLIENTS ===== -->
+    <div class="page" id="page-clients">
+      <div class="card">
+        <div class="card-header"><div class="card-title">العملاء وأرصدة الذمم</div><button class="btn btn-primary">+ عميل جديد</button></div>
+        <div class="card-body" style="padding:0">
+          <table class="tbl">
+            <thead><tr><th>كود</th><th>العميل</th><th>إجمالي الإيراد</th><th>المحصّل</th><th>الرصيد المستحق</th><th>الحالة</th></tr></thead>
+            <tbody>
+              <tr><td>1135</td><td>Schneider Electric</td><td class="amount">20,289,228</td><td class="amount positive">18,050,000</td><td class="amount">2,239,228</td><td><span class="badge badge-amber">جارٍ</span></td></tr>
+              <tr><td>11311</td><td>كاما</td><td class="amount">9,256,004</td><td class="amount positive">8,800,000</td><td class="amount">456,004</td><td><span class="badge badge-green">ممتاز</span></td></tr>
+              <tr><td>1136</td><td>السويدي — إيجي لكس</td><td class="amount">6,638,002</td><td class="amount positive">6,100,000</td><td class="amount">538,002</td><td><span class="badge badge-green">جيد</span></td></tr>
+              <tr><td>1138</td><td>ايماس</td><td class="amount">6,431,250</td><td class="amount positive">5,900,000</td><td class="amount">531,250</td><td><span class="badge badge-green">جيد</span></td></tr>
+              <tr><td>11313</td><td>السويدي الحديد</td><td class="amount">5,515,293</td><td class="amount positive">5,515,293</td><td class="amount">—</td><td><span class="badge badge-green">مسوّى</span></td></tr>
+              <tr><td>11319</td><td>أوراسكوم للإنشاءات</td><td class="amount">5,233,749</td><td class="amount positive">3,800,000</td><td class="amount">1,433,749</td><td><span class="badge badge-amber">مراجعة</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== SUPPLIERS ===== -->
+    <div class="page" id="page-suppliers">
+      <div class="card">
+        <div class="card-header"><div class="card-title">الموردون وأرصدة الذمم الدائنة</div><button class="btn btn-primary">+ مورد جديد</button></div>
+        <div class="card-body" style="padding:0">
+          <table class="tbl">
+            <thead><tr><th>كود</th><th>المورد</th><th>إجمالي المشتريات</th><th>المسدد</th><th>الرصيد المستحق</th><th>الحالة</th></tr></thead>
+            <tbody>
+              <tr><td>2265</td><td>كيرماري</td><td class="amount">—</td><td class="amount">—</td><td class="amount">—</td><td><span class="badge badge-green">نشط</span></td></tr>
+              <tr><td>2266</td><td>إيجي ترون</td><td class="amount">—</td><td class="amount">—</td><td class="amount">—</td><td><span class="badge badge-green">نشط</span></td></tr>
+              <tr><td>2267</td><td>أسكو للأنظمة المتطورة</td><td class="amount">—</td><td class="amount">—</td><td class="amount">—</td><td><span class="badge badge-green">نشط</span></td></tr>
+              <tr><td>2268</td><td>العصر الجليدي للتبريد</td><td class="amount">—</td><td class="amount">—</td><td class="amount">—</td><td><span class="badge badge-green">نشط</span></td></tr>
+              <tr><td>22611</td><td>ندكو الهندسية للمقاولات</td><td class="amount">—</td><td class="amount">—</td><td class="amount">—</td><td><span class="badge badge-green">نشط</span></td></tr>
+              <tr><td>22621</td><td>HCH</td><td class="amount">—</td><td class="amount">—</td><td class="amount">—</td><td><span class="badge badge-green">نشط</span></td></tr>
+              <tr><td>22622</td><td>روزنبرج</td><td class="amount">—</td><td class="amount">—</td><td class="amount">—</td><td><span class="badge badge-green">نشط</span></td></tr>
+              <tr><td>22625</td><td>الفا تك</td><td class="amount">—</td><td class="amount">—</td><td class="amount">—</td><td><span class="badge badge-green">نشط</span></td></tr>
+              <tr><td>22635</td><td>تكنو إلكتريك</td><td class="amount">—</td><td class="amount">—</td><td class="amount">—</td><td><span class="badge badge-green">نشط</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== COSTS ===== -->
+    <div class="page" id="page-costs">
+      <div class="card">
+        <div class="card-header"><div class="card-title">تكاليف البنود — تفصيل مشروع القناة فالفات</div></div>
+        <div class="card-body">
+          <div class="alert alert-red">■ هذا المشروع يسجل خسارة 161,947 ج.م — التكاليف تجاوزت الإيراد المستخلص</div>
+          <table class="tbl" style="margin-top:12px">
+            <thead><tr><th>البند</th><th>الميزانية التقديرية</th><th>التكلفة الفعلية</th><th>الإيراد المستخلص</th><th>الفرق</th><th>الحالة</th></tr></thead>
+            <tbody>
+              <tr><td>مشتريات مواد وتوريدات</td><td class="amount">600,000</td><td class="amount">807,936</td><td class="amount">645,989</td><td class="amount negative">−161,947</td><td><span class="badge badge-red">تجاوز</span></td></tr>
+              <tr><td>إجمالي المشروع</td><td class="amount">600,000</td><td class="amount">807,936</td><td class="amount">645,989</td><td class="amount negative">−161,947</td><td><span class="badge badge-red">خسارة</span></td></tr>
+            </tbody>
+          </table>
+          <hr class="divider">
+          <div class="section-title">مشتريات تحت التسوية (WIP) — إجمالي المشاريع</div>
+          <table class="tbl">
+            <thead><tr><th>المشروع</th><th>كود الحساب</th><th>المصروفات</th><th>المشتريات</th><th>الإجمالي</th><th>الوضع</th></tr></thead>
+            <tbody>
+              <tr><td>السويدي للكيماويات</td><td>33110</td><td class="amount">262,627</td><td class="amount">14,035</td><td class="amount">276,662</td><td><span class="badge badge-amber">بانتظار إيراد</span></td></tr>
+              <tr><td>القناة فالفات</td><td>33113</td><td class="amount">807,936</td><td class="amount">—</td><td class="amount">807,936</td><td><span class="badge badge-red">مراجعة</span></td></tr>
+            </tbody>
+            <tfoot><tr><td>الإجمالي</td><td></td><td class="amount">1,070,563</td><td class="amount">14,035</td><td class="amount">1,084,598</td><td></td></tr></tfoot>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== LEDGER ===== -->
+    <div class="page" id="page-ledger">
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">دفتر الأستاذ العام</div>
+          <select style="padding:6px 10px;border:1px solid var(--border);border-radius:var(--radius);font-size:12px;background:var(--surface)">
+            <option>11330 — البنك التجاري الدولي (جنيه)</option>
+            <option>1135 — Schneider Electric</option>
+            <option>11311 — كاما</option>
+            <option>2265 — كيرماري</option>
+          </select>
+          <button class="btn">بحث</button>
+        </div>
+        <div class="card-body" style="padding:0">
+          <table class="tbl">
+            <thead><tr><th>التاريخ</th><th>رقم القيد</th><th>البيان</th><th>مدين</th><th>دائن</th><th>الرصيد</th></tr></thead>
+            <tbody>
+              <tr><td>01/01/2025</td><td>—</td><td>رصيد أول المدة</td><td>—</td><td>—</td><td class="amount positive">رصيد مرحّل</td></tr>
+              <tr><td>15/01/2025</td><td>JV-2025-0042</td><td>تحصيل مستخلص كاما #3</td><td class="amount positive">920,000</td><td>—</td><td class="amount positive">↑</td></tr>
+              <tr><td>18/01/2025</td><td>JV-2025-0047</td><td>سداد مورد كيرماري — كابلات</td><td>—</td><td class="amount negative">87,500</td><td class="amount">↓</td></tr>
+              <tr><td>22/01/2025</td><td>JV-2025-0051</td><td>تحصيل مستخلص شنايدر #5</td><td class="amount positive">1,450,000</td><td>—</td><td class="amount positive">↑</td></tr>
+              <tr><td>31/01/2025</td><td>JV-2025-0065</td><td>صرف رواتب يناير</td><td>—</td><td class="amount negative">85,830</td><td class="amount">↓</td></tr>
+              <tr><td>05/02/2025</td><td>JV-2025-0071</td><td>سداد إيجار مقر — 2 شهور</td><td>—</td><td class="amount negative">20,667</td><td class="amount">↓</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== BALANCE ===== -->
+    <div class="page" id="page-balance">
+      <div class="card">
+        <div class="card-header"><div class="card-title">قائمة المركز المالي (الميزانية) — 31 ديسمبر 2025</div><button class="btn">تصدير PDF</button></div>
+        <div class="card-body">
+          <div class="two-col">
+            <div>
+              <div class="section-title">الأصول</div>
+              <table class="tbl">
+                <thead><tr><th>البند</th><th>ج.م</th></tr></thead>
+                <tbody>
+                  <tr><td colspan="2" style="font-weight:600;background:var(--surface2)">أصول ثابتة</td></tr>
+                  <tr><td>آلات ومعدات (صافي)</td><td class="amount">—</td></tr>
+                  <tr><td>أثاث وتجهيزات (صافي)</td><td class="amount">—</td></tr>
+                  <tr><td>سيارات (صافي)</td><td class="amount">—</td></tr>
+                  <tr><td>أجهزة كمبيوتر (صافي)</td><td class="amount">—</td></tr>
+                  <tr><td colspan="2" style="font-weight:600;background:var(--surface2)">أصول متداولة</td></tr>
+                  <tr><td>ذمم مدينة — العملاء</td><td class="amount">4,698,233</td></tr>
+                  <tr><td>مشروعات تحت التنفيذ (WIP)</td><td class="amount">1,084,598</td></tr>
+                  <tr><td>نقدية — CIB جنيه</td><td class="amount">—</td></tr>
+                  <tr><td>نقدية — CIB دولار</td><td class="amount">—</td></tr>
+                  <tr><td>نقدية — بنك مصر</td><td class="amount">—</td></tr>
+                  <tr><td>نقدية — التعمير</td><td class="amount">—</td></tr>
+                  <tr><td>الخزينة النقدية</td><td class="amount">—</td></tr>
+                  <tr><td>عهد الموظفين</td><td class="amount">—</td></tr>
+                  <tr><td>تأمينات لدى الغير</td><td class="amount">—</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <div>
+              <div class="section-title">الخصوم وحقوق الملكية</div>
+              <table class="tbl">
+                <thead><tr><th>البند</th><th>ج.م</th></tr></thead>
+                <tbody>
+                  <tr><td colspan="2" style="font-weight:600;background:var(--surface2)">حقوق الملكية</td></tr>
+                  <tr><td>رأس المال</td><td class="amount">—</td></tr>
+                  <tr><td>جاري م/ محمد طايل</td><td class="amount">—</td></tr>
+                  <tr><td>جاري أسماء</td><td class="amount">—</td></tr>
+                  <tr><td>جاري متمم</td><td class="amount">—</td></tr>
+                  <tr><td>أرباح مرحّلة</td><td class="amount">—</td></tr>
+                  <tr><td>صافي ربح السنة</td><td class="amount positive">12,404,467</td></tr>
+                  <tr><td colspan="2" style="font-weight:600;background:var(--surface2)">التزامات قصيرة الأجل</td></tr>
+                  <tr><td>ذمم دائنة — موردون</td><td class="amount">—</td></tr>
+                  <tr><td>مصروفات مستحقة (أجور)</td><td class="amount">—</td></tr>
+                  <tr><td>ضريبة ق.م مستحقة</td><td class="amount">—</td></tr>
+                  <tr><td>ضريبة خصم مستحقة</td><td class="amount">—</td></tr>
+                  <tr><td>تأمينات اجتماعية</td><td class="amount">—</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <div class="alert alert-blue" style="margin-top:16px">ℹ أرصدة البنوك والنقدية تُعبَّأ تلقائياً من وحدة الخزينة عند ترحيل القيود</div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<script>
+function goto(page) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+  const el = document.getElementById('page-' + page);
+  if (el) el.classList.add('active');
+  const nav = document.querySelector(`.nav-item[onclick="goto('${page}')"]`);
+  if (nav) nav.classList.add('active');
+  const titles = {
+    dashboard:'لوحة التحكم الرئيسية',
+    projects:'إدارة المشاريع',
+    claims:'المستخلصات',
+    costs:'تكاليف البنود',
+    journal:'القيود اليومية',
+    ledger:'دفتر الأستاذ العام',
+    treasury:'الخزينة والبنوك',
+    procurement:'المشتريات',
+    clients:'العملاء',
+    suppliers:'الموردون',
+    income:'قائمة الدخل',
+    balance:'قائمة المركز المالي',
+    coa:'دليل الحسابات',
+    hr:'الموارد البشرية والرواتب'
+  };
+  document.getElementById('page-title').textContent = titles[page] || page;
+}
+
+function calcClaim() {
+  const gross = parseFloat(document.getElementById('claim-gross').value) || 0;
+  const retPct = parseFloat(document.getElementById('claim-ret-pct').value) || 0;
+  const advPct = parseFloat(document.getElementById('claim-adv-pct').value) || 0;
+  const taxPct = parseFloat(document.getElementById('claim-tax-pct').value) || 0;
+  const ret = gross * retPct / 100;
+  const adv = gross * advPct / 100;
+  const tax = gross * taxPct / 100;
+  const net = gross - ret - adv - tax;
+  const f = n => Math.round(n).toLocaleString('ar-EG');
+  document.getElementById('r-gross').textContent = f(gross) + ' ج.م';
+  document.getElementById('r-ret').textContent = '− ' + f(ret) + ' ج.م';
+  document.getElementById('r-adv').textContent = '− ' + f(adv) + ' ج.م';
+  document.getElementById('r-tax').textContent = '− ' + f(tax) + ' ج.م';
+  document.getElementById('r-net').textContent = f(net) + ' ج.م';
+}
+
+function submitClaim() {
+  const proj = document.getElementById('claim-proj').value;
+  if (!proj) { alert('اختر المشروع أولاً'); return; }
+  document.getElementById('claim-form-section').style.display = 'none';
+  document.getElementById('claims-list').style.display = 'block';
+  const num = document.getElementById('claim-num').value;
+  const gross = parseFloat(document.getElementById('claim-gross').value) || 0;
+  const f = n => Math.round(n).toLocaleString('ar-EG');
+  const tbody = document.querySelector('#claims-list tbody');
+  const tr = document.createElement('tr');
+  tr.style.background = 'var(--green-bg)';
+  tr.innerHTML = `<td>PC-2025-0${32 + Math.floor(Math.random()*10)}</td><td>${proj}</td><td class="amount">${f(gross)}</td><td class="amount">${f(gross*0.05)}</td><td class="amount positive">${f(gross*0.825)}</td><td>${new Date().toLocaleDateString('ar-EG')}</td><td><span class="badge badge-amber">جديد — بانتظار اعتماد</span></td><td><button class="btn" style="font-size:11px;padding:3px 8px">عرض</button></td>`;
+  tbody.insertBefore(tr, tbody.firstChild);
+}
+
+let lineCount = 3;
+function addJVLine() {
+  lineCount++;
+  const tbody = document.querySelector('#jv-lines tbody');
+  const tr = document.createElement('tr');
+  tr.innerHTML = `<td>${lineCount}</td><td><input type="text" placeholder="كود" style="width:80px;padding:4px 6px;border:1px solid var(--border);border-radius:4px;font-size:12px"></td><td><select style="width:200px;padding:4px 6px;border:1px solid var(--border);border-radius:4px;font-size:12px"><option>البنك التجاري الدولي</option><option>كاما</option><option>شنايدر</option><option>مصروف إيجار</option></select></td><td><input type="number" value="0" style="width:110px;padding:4px 6px;border:1px solid var(--border);border-radius:4px;font-size:12px"></td><td><input type="number" value="0" style="width:110px;padding:4px 6px;border:1px solid var(--border);border-radius:4px;font-size:12px"></td><td><button onclick="this.closest('tr').remove()" style="border:none;background:none;cursor:pointer;color:var(--red);font-size:14px">✕</button></td>`;
+  tbody.appendChild(tr);
+}
+
+function showNewProject() {
+  const name = prompt('اسم المشروع / العميل:');
+  if (name) alert('تم إنشاء مشروع: ' + name + '\nكود تلقائي: PRJ-0' + (17 + Math.floor(Math.random()*10)));
+}
+</script>
+
+
+</body></html>
